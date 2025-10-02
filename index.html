@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Mini E-Learning Platform</title>
+    <style>
+        /* Base Styles & CSS Reset */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --text: #2b2d42;
+            --text-light: #8d99ae;
+            --background: #f8f9fa;
+            --card-background: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Layout Components */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* Hover Effect for Navigation :cite[4] */
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Page Sections */
+        #home-page, #course-detail-page, #login-page {
+            animation: fadeIn 0.5s ease;
+        }
+
+        #course-detail-page, #login-page {
+            display: none;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        /* Course Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Course Card with Hover Effects :cite[4]:cite[8] */
+        .course-card {
+            background: var(--card-background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-card-image {
+            width: 100%;
+            height: 160px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .course-card-content {
+            padding: 1.5rem;
+        }
+
+        .course-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .course-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Button Styles with Hover Effects :cite[4] */
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #3ab0d5;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Progress and Completion Styles */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .completed-badge {
+            display: inline-block;
+            background-color: var(--success);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Lesson List */
+        .lesson-list {
+            margin: 1.5rem 0;
+        }
+
+        .lesson-item {
+            padding: 1rem;
+            background-color: var(--card-background);
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lesson-info h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .lesson-info p {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        /* Form Styles */
+        .auth-form {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--card-background);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back Button */
+        .back-button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .back-button:hover {
+            color: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">LearnHub</div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-home">Home</a></li>
+                    <li><a href="#" id="nav-login">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        <!-- Home Page with Course Listings -->
+        <section id="home-page">
+            <h1 class="page-title">Available Courses</h1>
+            <div class="courses-grid" id="courses-container">
+                <!-- Course cards will be dynamically inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Course Detail Page -->
+        <section id="course-detail-page">
+            <button class="back-button" id="back-button">
+                ← Back to Courses
+            </button>
+            <div id="course-detail-content">
+                <!-- Course details will be dynamically inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Login/Signup Page -->
+        <section id="login-page">
+            <button class="back-button" id="back-button-login">
+                ← Back to Home
+            </button>
+            <div class="auth-form">
+                <h2 class="text-center">Welcome Back</h2>
+                <p class="text-center mb-2">Sign in to track your progress</p>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                
+                <button class="btn btn-block" id="login-btn">Sign In</button>
+                
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Course Data Storage
+        const courses = [
+            {
+                id: 1,
+                title: "Introduction to Web Development",
+                description: "Learn the fundamentals of HTML, CSS, and JavaScript to build your first website.",
+                image: "WEB101",
+                lessons: [
+                    { title: "HTML Basics", duration: "15 min" },
+                    { title: "CSS Styling", duration: "20 min" },
+                    { title: "JavaScript Fundamentals", duration: "25 min" },
+                    { title: "Building Your First Website", duration: "30 min" }
+                ],
+                completed: false
+            },
+            {
+                id: 2,
+                title: "CSS & Responsive Design",
+                description: "Master CSS layouts, Flexbox, Grid, and create websites that work on all devices.",
+                image: "CSS201",
+                lessons: [
+                    { title: "CSS Layouts", duration: "18 min" },
+                    { title: "Flexbox Deep Dive", duration: "22 min" },
+                    { title: "CSS Grid Systems", duration: "25 min" },
+                    { title: "Responsive Design Principles", duration: "20 min" },
+                    { title: "Media Queries", duration: "15 min" }
+                ],
+                completed: false
+            },
+            {
+                id: 3,
+                title: "JavaScript Fundamentals",
+                description: "From variables to functions, learn the core concepts of JavaScript programming.",
+                image: "JS301",
+                lessons: [
+                    { title: "Variables & Data Types", duration: "15 min" },
+                    { title: "Functions & Scope", duration: "20 min" },
+                    { title: "DOM Manipulation", duration: "25 min" },
+                    { title: "Event Handling", duration: "20 min" },
+                    { title: "Introduction to APIs", duration: "25 min" }
+                ],
+                completed: false
+            }
+        ];
+
+        // DOM Elements
+        const homePage = document.getElementById('home-page');
+        const courseDetailPage = document.getElementById('course-detail-page');
+        const loginPage = document.getElementById('login-page');
+        const coursesContainer = document.getElementById('courses-container');
+        const courseDetailContent = document.getElementById('course-detail-content');
+        const navHome = document.getElementById('nav-home');
+        const navLogin = document.getElementById('nav-login');
+        const backButton = document.getElementById('back-button');
+        const backButtonLogin = document.getElementById('back-button-login');
+        const loginBtn = document.getElementById('login-btn');
+        const showSignup = document.getElementById('show-signup');
+
+        // Initialize the application
+        function init() {
+            displayCourses();
+            setupEventListeners();
+            checkUserStatus();
+        }
+
+        // Display all courses on the home page
+        function displayCourses() {
+            coursesContainer.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-card-image" style="background-color: ${getRandomColor()}">
+                        ${course.image}
+                    </div>
+                    <div class="course-card-content">
+                        <h3>${course.title}</h3>
+                        <p>${course.description}</p>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${course.completed ? '100%' : '0%'}"></div>
+                            </div>
+                            ${course.completed ? '<span class="completed-badge">Completed</span>' : ''}
+                        </div>
+                        <button class="btn btn-block view-course-btn" data-id="${course.id}">
+                            ${course.completed ? 'Review Course' : 'View Course'}
+                        </button>
+                    </div>
+                `;
+                coursesContainer.appendChild(courseCard);
+            });
+            
+            // Add event listeners to the dynamically created buttons
+            document.querySelectorAll('.view-course-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const courseId = parseInt(this.getAttribute('data-id'));
+                    showCourseDetail(courseId);
+                });
+            });
+        }
+
+        // Show detailed view of a single course
+        function showCourseDetail(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+            
+            homePage.style.display = 'none';
+            courseDetailPage.style.display = 'block';
+            
+            courseDetailContent.innerHTML = `
+                <h1 class="page-title">${course.title}</h1>
+                <p class="text-center">${course.description}</p>
+                
+                <div class="progress-container mt-2">
+                    <h3>Your Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${course.completed ? '100%' : '0%'}"></div>
+                    </div>
+                    <p>${course.completed ? 'Course Completed!' : 'Not started yet'}</p>
+                </div>
+                
+                <div class="lesson-list">
+                    <h3>Course Lessons</h3>
+                    ${course.lessons.map((lesson, index) => `
+                        <div class="lesson-item">
+                            <div class="lesson-info">
+                                <h4>${index + 1}. ${lesson.title}</h4>
+                                <p>Duration: ${lesson.duration}</p>
+                            </div>
+                            <span class="lesson-status">▶</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <button class="btn ${course.completed ? 'btn-success' : ''} btn-block" id="complete-course-btn" data-id="${course.id}">
+                    ${course.completed ? 'Course Completed ✓' : 'Mark as Completed'}
+                </button>
+            `;
+            
+            // Add event listener to the complete course button
+            document.getElementById('complete-course-btn').addEventListener('click', function() {
+                const id = parseInt(this.getAttribute('data-id'));
+                toggleCourseCompletion(id);
+            });
+        }
+
+        // Toggle course completion status
+        function toggleCourseCompletion(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (!course) return;
+            
+            course.completed = !course.completed;
+            
+            // Save to localStorage
+            saveProgress();
+            
+            // Update the UI
+            showCourseDetail(courseId);
+            displayCourses();
+            
+            // Show feedback to user
+            alert(course.completed ? 
+                `Congratulations! You've completed "${course.title}"` : 
+                `"${course.title}" marked as incomplete.`);
+        }
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navHome.addEventListener('click', showHomePage);
+            navLogin.addEventListener('click', showLoginPage);
+            backButton.addEventListener('click', showHomePage);
+            backButtonLogin.addEventListener('click', showHomePage);
+            
+            // Authentication
+            loginBtn.addEventListener('click', handleLogin);
+            showSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Signup functionality would be implemented here with a backend.');
+            });
+        }
+
+        // Page navigation functions
+        function showHomePage() {
+            homePage.style.display = 'block';
+            courseDetailPage.style.display = 'none';
+            loginPage.style.display = 'none';
+        }
+
+        function showLoginPage() {
+            homePage.style.display = 'none';
+            courseDetailPage.style.display = 'none';
+            loginPage.style.display = 'block';
+        }
+
+        // Authentication handler
+        function handleLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+            
+            // Simulate login process
+            localStorage.setItem('userLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            
+            alert(`Welcome back! Login successful.`);
+            showHomePage();
+            checkUserStatus();
+        }
+
+        // Check and update user status
+        function checkUserStatus() {
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            if (isLoggedIn) {
+                navLogin.textContent = 'Logout';
+                navLogin.removeEventListener('click', showLoginPage);
+                navLogin.addEventListener('click', handleLogout);
+            } else {
+                navLogin.textContent = 'Login';
+                navLogin.removeEventListener('click', handleLogout);
+                navLogin.addEventListener('click', showLoginPage);
+            }
+        }
+
+        // Logout handler
+        function handleLogout() {
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userEmail');
+            alert('You have been logged out.');
+            checkUserStatus();
+            showHomePage();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const progress = courses.map(course => ({
+                id: course.id,
+                completed: course.completed
+            }));
+            localStorage.setItem('courseProgress', JSON.stringify(progress));
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('courseProgress');
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                progress.forEach(item => {
+                    const course = courses.find(c => c.id === item.id);
+                    if (course) {
+                        course.completed = item.completed;
+                    }
+                });
+            }
+        }
+
+        // Utility function to generate random colors for course images
+        function getRandomColor() {
+            const colors = [
+                '#4361ee', '#7209b7', '#f72585', '#4cc9f0', 
+                '#4895ef', '#560bad', '#b5179e'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            init();
+        });
+    </script>
+</body>
+</html>
